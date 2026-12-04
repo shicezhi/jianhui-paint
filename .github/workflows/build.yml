@@ -49,19 +49,19 @@ jobs:
           echo "已恢复发布签名 key.jks"
 
       - name: Build APK
-        run: sh tools/build.sh --out JianhuiPaint-1.0.apk --dist dist
+        run: sh tools/build.sh --out JianhuiPaint.apk --dist dist
 
       - name: Logic tests (plain JVM)
         run: sh verify/logic/run.sh
 
       - name: Verify APK (7 layers)
-        run: sh verify/check.sh dist/JianhuiPaint-1.0.apk
+        run: sh verify/check.sh dist/JianhuiPaint.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: JianhuiPaint-apk
-          path: dist/JianhuiPaint-1.0.apk
+          path: dist/JianhuiPaint.apk
           if-no-files-found: error
 
   release:
@@ -77,6 +77,6 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/JianhuiPaint-1.0.apk
+          files: dist/JianhuiPaint.apk
           generate_release_notes: true
           name: 简绘 ${{ github.ref_name }}

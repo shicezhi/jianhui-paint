@@ -10,7 +10,8 @@
 
 **一个干净、轻量的安卓画板**：光谱调色、5 种笔刷、图层、导出 PNG、作品自动保存、浮动文本框；手机 / 平板都能用，横屏时自动用横构图。
 
-- 📦 下载安装：[Releases](https://github.com/shicezhi/jianhui-paint/releases/latest) — `JianhuiPaint-1.0.apk`（约 65 KB，Android 7.0+）
+- 📦 直接下载（永远指向最新版）：[https://github.com/shicezhi/jianhui-paint/releases/latest/download/JianhuiPaint.apk](https://github.com/shicezhi/jianhui-paint/releases/latest/download/JianhuiPaint.apk)（约 70 KB，Android 7.0+）
+- 🗂 历史版本：[Releases](https://github.com/shicezhi/jianhui-paint/releases)
 - 🎬 宣传片：40 秒速览（成品挂在 Releases，源码在 `promo/`，可用脚本重新渲染）
 - 🧩 13 个 Java 文件 / 约 5,100 行，**无第三方库、无 XML 布局、无 Jetpack**
 - 🔧 不依赖 Android SDK / Gradle / aapt2，APK 由仓库内脚本手工构建，且构建可复现
