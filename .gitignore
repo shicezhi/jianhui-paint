@@ -1,0 +1,39 @@
+# ---- 构建中间产物 ----
+build/
+.tools/
+dist/*.apk
+
+# ---- 工具链缓存 / 反编译输出 ----
+verify/out/
+promo/classes/
+*.class
+?.local/
+
+# ---- 密钥：绝对不能提交 ----
+*.jks
+*.keystore
+*.p12
+
+# ---- 宣传片生成物（用 promo/*.java|*.js 可重新生成，成品走 Release）----
+promo/*.mp4
+promo/*.wav
+promo/cover.png
+promo/frames/
+
+# ---- 系统噪音 ----
+.DS_Store
+Thumbs.db
+*.log
+
+# Java / apktool 在某些环境会用 "?" 当 HOME 建缓存目录
+?/
+**/?/
+
+# ---- B站投稿脚本的本地文件：凭据与中间产物，绝不入库 ----
+promo/bili/cookies.json
+promo/bili/*.json
+promo/bili/*.log
+promo/bili/*.png
+promo/bili/node_modules/
+promo/bili/.venv/
+docs/bili-login-qr.png

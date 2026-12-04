@@ -1,0 +1,82 @@
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache toolchain jars
+        uses: actions/cache@v4
+        with:
+          path: .tools
+          key: andtools-${{ runner.os }}-v1
+
+      - name: Fetch build dependencies
+        run: sh tools/fetch-deps.sh --verify
+
+      - name: Restore release keystore (optional)
+        env:
+          KEYSTORE_B64: ${{ secrets.JIANHUI_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "没有配置 JIANHUI_KEYSTORE_B64，本次用自动生成的签名（产物仅用于测试）"
+            exit 0
+          fi
+          mkdir -p build
+          printf '%s' "$KEYSTORE_B64" | base64 -d > build/key.jks
+          echo "已恢复发布签名 key.jks"
+
+      - name: Build APK
+        run: sh tools/build.sh --out JianhuiPaint-1.0.apk --dist dist
+
+      - name: Logic tests (plain JVM)
+        run: sh verify/logic/run.sh
+
+      - name: Verify APK (7 layers)
+        run: sh verify/check.sh dist/JianhuiPaint-1.0.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JianhuiPaint-apk
+          path: dist/JianhuiPaint-1.0.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: JianhuiPaint-apk
+          path: dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/JianhuiPaint-1.0.apk
+          generate_release_notes: true
+          name: 简绘 ${{ github.ref_name }}

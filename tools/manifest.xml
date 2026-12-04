@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简绘 清单源文件：由 tools/axml.js 编译为二进制 AndroidManifest.xml -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.jianhui.paint"
+          android:versionCode="1"
+          android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="24"
+              android:targetSdkVersion="34" />
+
+    <!-- resizeableActivity=true：允许分屏/自由窗口/平板多窗口 -->
+    <application android:label="简绘"
+                 android:icon="@0x7f010000"
+                 android:allowBackup="false"
+                 android:hardwareAccelerated="true"
+                 android:resizeableActivity="true">
+
+        <!-- 不锁竖屏：手机可横屏，平板/桌面窗口可自由缩放。
+             configChanges=4000 是位掩码，避免旋转/分屏/拖窗口时重建 Activity：
+               keyboardHidden 0x020 + orientation 0x080 + screenLayout 0x100
+               + uiMode 0x200 + screenSize 0x400 + smallestScreenSize 0x800 = 4000 -->
+        <activity android:name=".MainActivity"
+                  android:exported="true"
+                  android:label="简绘"
+                  android:configChanges="4000"
+                  android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
